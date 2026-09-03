@@ -1,4 +1,4 @@
-// --------------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------
 // <copyright file="OdbcQuickBooksAppSettings.cs" company="Devart">
 //
 // Copyright (c) Devart. ALL RIGHTS RESERVED
@@ -15,5 +15,14 @@ namespace Devart.AI.McpServer.Odbc.QuickBooks
     public override string SourceName => "QuickBooks Online";
 
     public override bool OnPremise => false;
+
+    public override string[] Routines => [];
+
+    public override string Driver => Properties.ProductInfo.Driver;
+
+    public override string DriverUrl => Properties.ProductInfo.DriverUrl;
+
+
+    public override string DriverDll => Properties.ProductInfo.DriverDll;
   }
 }

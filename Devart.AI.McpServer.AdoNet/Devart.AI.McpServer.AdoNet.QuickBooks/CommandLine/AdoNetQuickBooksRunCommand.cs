@@ -1,4 +1,4 @@
-// --------------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------
 // <copyright file="AdoNetQuickBooksRunCommand.cs" company="Devart">
 //
 // Copyright (c) Devart. ALL RIGHTS RESERVED
@@ -6,25 +6,26 @@
 // </copyright>
 // --------------------------------------------------------------------------
 
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Devart.AI.McpServer.AdoNet.CommandLine;
 using Devart.AI.McpServer.AdoNet.QuickBooks.Properties;
 using Devart.AI.McpServer.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Devart.AI.McpServer.AdoNet.QuickBooks.CommandLine
 {
   internal sealed class AdoNetQuickBooksRunCommand : AdoNetRunCommand
   {
-    protected override void SetupConnectionBuilder(IHostApplicationBuilder builder)
-    {
-      builder.Services.AddSingleton<IConnectionBuilder, AdoNetQuickBooksConnectionBuilder>();
-    }
+    protected override void SetupConnectionBuilder(IHostApplicationBuilder builder) => builder.Services.AddSingleton<IConnectionBuilder, AdoNetQuickBooksConnectionBuilder>();
+
+    protected override void SetupMetadata(IHostApplicationBuilder builder) => builder.Services.AddSingleton<IMetadata, AdoNetCloudMetadata>();
 
     protected override void RegisterTools(IMcpServerBuilder serverBuilder, McpConfiguration configuration)
-      => serverBuilder.WithTools(AdoNetTools.CreateTools(configuration));
+      => serverBuilder.WithTools(AdoNetCloudTools.CreateTools(configuration));
 
-    protected override string ProductFullName => ProductInfo.ProductFullName;
+    public override string ProductFullName => ProductInfo.ProductFullName;
+
+    public override string ProductId => ProductInfo.ProductId;
 
     protected override McpAppSettings CreateAppSettings() => new AdoNetQuickBooksAppSettings();
   }
